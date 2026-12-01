@@ -30,6 +30,15 @@ def test_full_pipeline_through_real_sdk():
     assert board["total_seconds"] == 20.0
     assert board["review_notes"] == ["Lengthened shot 1 to 4s"]
     assert result["usage"]["cache_read"] == 1500 * 3  # stages 2-4 read the cached system prompt
+    assert result["cost"] == pipeline.estimate_cost(pipeline.MODEL, result["usage"])
+
+
+def test_cost_estimate_and_cache_savings():
+    usage = {"input": 400, "output": 200, "cache_read": 4500, "cache_write": 1500}
+    cost = pipeline.estimate_cost("claude-opus-5-5", usage)
+    # 400*$4 + 200*$20 + 4500*$0.20 + 1500*$5, per million tokens
+    assert cost == {"usd": 0.014, "saved_usd": 0.0156}
+    assert pipeline.estimate_cost("unknown-model", usage) is None
 
 
 def test_requests_use_cache_schema_and_fallback():

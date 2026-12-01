@@ -20,6 +20,25 @@ EFFORT = os.getenv("CLAUDE_EFFORT", "medium")  # low | medium | high | xhigh | m
 FALLBACK_BETA = "server-side-fallback-2026-07-01"
 WORDS_PER_SECOND = {"english": 2.5, "palestinian_arabic": 2.2, "msa": 2.2}
 
+# USD per million tokens: input, output, cache read, cache write (5-minute TTL).
+# Approximate list prices for an estimate shown in the UI; check current pricing before relying on it.
+PRICES = {
+    "claude-opus-5-5": (4.00, 20.00, 0.20, 5.00),
+    "claude-sonnet-5-5": (2.00, 10.00, 0.10, 2.50),
+    "claude-haiku-5-5": (0.10, 0.50, 0.01, 0.125),
+}
+
+
+def estimate_cost(model: str, usage: dict) -> dict | None:
+    """Estimated cost of a run, and how much prompt caching saved compared to no cache."""
+    if model not in PRICES:
+        return None
+    p_in, p_out, p_read, p_write = (p / 1_000_000 for p in PRICES[model])
+    cost = (usage["input"] * p_in + usage["output"] * p_out
+            + usage["cache_read"] * p_read + usage["cache_write"] * p_write)
+    without_cache = (usage["input"] + usage["cache_read"] + usage["cache_write"]) * p_in + usage["output"] * p_out
+    return {"usd": round(cost, 4), "saved_usd": round(max(without_cache - cost, 0), 4)}
+
 T = TypeVar("T", bound=BaseModel)
 
 
@@ -127,7 +146,8 @@ async def run(brief: Brief, client: anthropic.AsyncAnthropic) -> AsyncIterator[d
 
         board = Storyboard(brief=brief, concept=concept, script=script, shots=with_start_times(final_shots),
                            review_notes=notes, total_seconds=total, model=MODEL)
-        yield {"type": "result", "storyboard": board.model_dump(), "usage": total_usage}
+        yield {"type": "result", "storyboard": board.model_dump(), "usage": total_usage,
+               "cost": estimate_cost(MODEL, total_usage)}
     except PipelineError as e:
         yield {"type": "error", "message": str(e)}
     except anthropic.AuthenticationError:
