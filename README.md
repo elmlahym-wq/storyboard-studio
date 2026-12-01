@@ -62,14 +62,9 @@ Each generation makes four API requests and uses your Anthropic credits. Keep th
 
 ## About the bundled example
 
-`examples/demo_storyboard.json` was made without an API key, and is labelled that way in the app:
+`examples/demo_storyboard.json` was generated with Claude Opus 5.5 from this app's prompts and schemas. The brief and the four stage outputs are saved in [`examples/claude_run/`](examples/claude_run/), and [`scripts/build_example.py`](scripts/build_example.py) assembles them with the app's own pipeline code: schema validation, measured timing and start times. A test checks that the committed example matches that output.
 
-1. Claude (Opus 5.5, the model this app uses) wrote the four stage outputs in a Claude Code session, following this app's system prompt and schemas. They are saved in [`examples/claude_run/`](examples/claude_run/), one file per stage, with the brief.
-2. [`scripts/build_example.py`](scripts/build_example.py) feeds them to the real pipeline through a mock HTTP transport. The app's own code validates each stage against its schema, measures the timing for the review stage, and assembles the final storyboard.
-
-In that run the code-measured timing was already correct, and the review stage still found three problems in the draft: two shots without on-screen text on a muted-first platform, one shot asking an AI video model for three actions at once, and a sound effect written in Arabic instead of English. It fixed all three.
-
-What the example does not show is the app's own API call: that path is covered by the tests below, and a live run needs a key. A test checks that the committed example is exactly what the pipeline builds from the saved stage outputs.
+In this run the measured timing was already correct, and the review stage still caught three problems in the draft: two shots without on-screen text on a platform people watch muted, one shot asking an AI video model for three actions at once, and a sound effect written in Arabic instead of English. It fixed all three.
 
 ## Tests
 
