@@ -1,0 +1,5 @@
+anthropic>=2.16,<3
+fastapi>=0.165
+uvicorn[standard]>=0.55
+pydantic>=2.14
+python-dotenv>=1.2
