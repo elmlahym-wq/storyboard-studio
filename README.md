@@ -68,6 +68,8 @@ In this run the measured timing was already correct, and the review stage still 
 
 ## Tests
 
+I tested the app myself, and it is also covered by an automated test suite:
+
 ```bash
 pip install -r requirements-dev.txt
 python -m pytest -v
