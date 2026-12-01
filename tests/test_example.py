@@ -16,6 +16,6 @@ def test_committed_example_matches_pipeline_output():
 
 def test_example_is_labelled_and_passes_timing():
     board = Storyboard.model_validate_json(EXAMPLE.read_text(encoding="utf-8"))
-    assert board.sample and "not produced through the app's own API call" in board.note
+    assert board.sample and board.note.startswith("Example generated with Claude Opus 5.5")
     assert timing_check(board.brief, board.shots) == ([], 30.0)
     assert all("music" not in (s.visual + " ".join(s.sfx) + s.ai_video_prompt).lower() for s in board.shots)

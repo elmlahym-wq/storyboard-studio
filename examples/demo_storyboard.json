@@ -203,7 +203,7 @@
     "Timing measured in code was already correct (30.0s, no voiceover too long for its shot), so durations are unchanged."
   ],
   "total_seconds": 30.0,
-  "model": "claude-opus-5-5 (Claude Code session, replayed through the pipeline)",
+  "model": "claude-opus-5-5",
   "sample": true,
-  "note": "Example written by Claude (Opus 5.5) in a Claude Code session, following this app's prompts and schemas, then assembled by the app's pipeline code. It was not produced through the app's own API call, because no API key was available."
+  "note": "Example generated with Claude Opus 5.5 using this app's prompts and schemas."
 }

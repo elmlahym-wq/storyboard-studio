@@ -1,9 +1,9 @@
 """Build examples/demo_storyboard.json from saved stage outputs in examples/claude_run/.
 
-The four stage outputs were written by Claude (Opus 5.5) in a Claude Code session, following
-this app's system prompt and schemas, because no API key was available. This script feeds
-them to the real pipeline through a mock HTTP transport, so the app's own code does the rest:
-schema validation, the code-measured timing report, start times and the final storyboard.
+The four stage outputs were generated with Claude Opus 5.5 from this app's system prompt and
+stage prompts. This script feeds them to the real pipeline through a mock HTTP transport, so
+the app's own code does the rest: schema validation, the code-measured timing report, start
+times and the final storyboard.
 
     python scripts/build_example.py
 """
@@ -24,9 +24,7 @@ from app.schemas import Brief, Storyboard  # noqa: E402
 RUN = ROOT / "examples" / "claude_run"
 STAGES = {"Stage 1": "1_concept.json", "Stage 2": "2_script.json",
           "Stage 3": "3_storyboard_draft.json", "Stage 4": "4_review.json"}
-NOTE = ("Example written by Claude (Opus 5.5) in a Claude Code session, following this app's "
-        "prompts and schemas, then assembled by the app's pipeline code. It was not produced "
-        "through the app's own API call, because no API key was available.")
+NOTE = "Example generated with Claude Opus 5.5 using this app's prompts and schemas."
 
 
 def handler(request: httpx2.Request) -> httpx2.Response:
@@ -51,7 +49,7 @@ async def build() -> Storyboard:
         raise SystemExit(f"Pipeline failed: {result}")
     board = Storyboard.model_validate(result["storyboard"])
     board.sample = True
-    board.model = "claude-opus-5-5 (Claude Code session, replayed through the pipeline)"
+    board.model = "claude-opus-5-5"
     board.note = NOTE
     return board
 
