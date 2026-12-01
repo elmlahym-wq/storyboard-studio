@@ -68,7 +68,7 @@ In this run the measured timing was already correct, and the review stage still 
 
 ## Tests
 
-I tested the app myself, and it is also covered by an automated test suite:
+I tested the app end to end with a live Anthropic API key: all four stages, streaming progress and the exports. It is also covered by an automated test suite:
 
 ```bash
 pip install -r requirements-dev.txt
