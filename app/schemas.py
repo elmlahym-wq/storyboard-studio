@@ -96,4 +96,5 @@ class Storyboard(Strict):
     review_notes: list[str]
     total_seconds: float
     model: str
-    sample: bool = False  # True only for the hand-written demo file
+    sample: bool = False  # True for the bundled example shown in demo mode
+    note: str = ""  # shown above a bundled example: where it came from

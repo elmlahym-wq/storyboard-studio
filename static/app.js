@@ -74,7 +74,8 @@ function renderBoard(b) {
   renderConcept(b.concept);
   $("#title").textContent = b.script.title;
   $("#meta").textContent = `${b.total_seconds.toFixed(1)}s · ${nice(b.brief.platform)} · ${nice(b.brief.language)} · ${b.shots.length} shots · ${b.model}`;
-  $("#sample-note").hidden = !b.sample;
+  $("#sample-note").textContent = b.note || "";
+  $("#sample-note").hidden = !(b.sample && b.note);
   $("#timeline").innerHTML = b.shots.map((s, i) =>
     `<div style="flex:${s.duration_seconds};background:${COLORS[i % COLORS.length]}" data-shot="${s.number}"
        title="Shot ${s.number} · ${s.duration_seconds}s">${s.number}</div>`).join("");
