@@ -6,7 +6,7 @@ from pathlib import Path
 
 import anthropic
 from dotenv import load_dotenv
-from fastapi import Depends, FastAPI, HTTPException
+from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, PlainTextResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 
@@ -30,10 +30,17 @@ def get_client() -> anthropic.AsyncAnthropic:
     return anthropic.AsyncAnthropic()
 
 
-def sse(events) -> StreamingResponse:
+def sse(events, request: Request | None = None) -> StreamingResponse:
+    """Stream events as Server-Sent Events. If the browser disconnects (closed tab, Cancel),
+    close the pipeline so no further stages run and no more credits are spent."""
     async def body():
-        async for event in events:
-            yield f"data: {json.dumps(event, ensure_ascii=False)}\n\n"
+        try:
+            async for event in events:
+                if request is not None and await request.is_disconnected():
+                    break
+                yield f"data: {json.dumps(event, ensure_ascii=False)}\n\n"
+        finally:
+            await events.aclose()
     return StreamingResponse(body(), media_type="text/event-stream",
                              headers={"Cache-Control": "no-store", "X-Accel-Buffering": "no"})
 
@@ -49,11 +56,11 @@ def status():
 
 
 @app.post("/api/generate")
-def generate(brief: Brief, client: anthropic.AsyncAnthropic = Depends(get_client)):
+def generate(brief: Brief, request: Request, client: anthropic.AsyncAnthropic = Depends(get_client)):
     if not has_credentials():
-        raise HTTPException(503, "No Anthropic API key is configured on the server. Use the demo, "
+        raise HTTPException(503, "No Anthropic API key is configured on the server. Use the example, "
                                  "or set ANTHROPIC_API_KEY and restart.")
-    return sse(pipeline.run(brief, client))
+    return sse(pipeline.run(brief, client), request)
 
 
 async def demo_events():
@@ -70,8 +77,8 @@ async def demo_events():
 
 
 @app.get("/api/demo")
-def demo():
-    return sse(demo_events())
+def demo(request: Request):
+    return sse(demo_events(), request)
 
 
 @app.post("/api/export/srt", response_class=PlainTextResponse)
