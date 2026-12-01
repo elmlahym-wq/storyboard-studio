@@ -19,7 +19,7 @@
 
       <form id="brief-form">
         <label>Video idea
-          <textarea name="idea" rows="5" required minlength="10" maxlength="2000"
+          <textarea name="idea" rows="5" dir="auto" required minlength="10" maxlength="2000"
             placeholder="e.g. Promote a free two-day workshop where young people learn to film and edit with their phones."></textarea>
         </label>
         <div class="row">
@@ -45,16 +45,17 @@
             </select>
           </label>
           <label>Tone
-            <input name="tone" maxlength="200" placeholder="warm, energetic">
+            <input name="tone" dir="auto" maxlength="200" placeholder="warm, energetic">
           </label>
         </div>
         <label>Audience
-          <input name="audience" maxlength="300" placeholder="young people aged 16-25">
+          <input name="audience" dir="auto" maxlength="300" placeholder="young people aged 16-25">
         </label>
         <label class="check"><input type="checkbox" name="allow_music"> Allow music (off: voice, SFX and ambience only)</label>
         <div class="actions">
           <button type="submit" id="go" class="btn primary">Generate storyboard</button>
           <button type="button" id="demo" class="btn">View example</button>
+          <button type="button" id="cancel" class="btn" hidden>Cancel</button>
         </div>
       </form>
 
@@ -86,6 +87,8 @@
           </div>
         </div>
         <p id="sample-note" class="note" hidden></p>
+        <div id="cost" class="cost" hidden></div>
+        <p class="hint muted">Tip: click any voiceover or on-screen text to edit it. Exports use your edits.</p>
         <div id="timeline" class="timeline" aria-label="Shot timeline"></div>
         <div class="concept" id="concept"></div>
         <h3>Storyboard</h3>
