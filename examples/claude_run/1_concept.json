@@ -1,0 +1,23 @@
+{
+  "hooks": [
+    {
+      "title": "The notebook of beginnings",
+      "opening_line": "عندك دفتر مليان بدايات… وولا قصة خلصت؟",
+      "why_it_works": "Names a habit almost every young writer recognises, and the notebook full of crossed-out first lines reads instantly even with the sound off."
+    },
+    {
+      "title": "One day, one story",
+      "opening_line": "بيوم واحد بتطلع بقصتك الأولى كاملة.",
+      "why_it_works": "Leads with a concrete, believable promise, which suits viewers who scroll fast and want the offer immediately."
+    },
+    {
+      "title": "The hardest line",
+      "opening_line": "أصعب إشي بالكتابة؟ أول سطر.",
+      "why_it_works": "A short question with a surprising answer that invites people to disagree in the comments."
+    }
+  ],
+  "chosen_hook": 0,
+  "reason": "It speaks to the exact audience in the brief (people who start but never finish) and turns their frustration into the reason to come, while the visual works muted in the first second.",
+  "logline": "A young writer whose notebook is full of unfinished beginnings writes her first complete story in a single Saturday workshop.",
+  "key_message": "In one free Saturday you leave with your first finished short story."
+}

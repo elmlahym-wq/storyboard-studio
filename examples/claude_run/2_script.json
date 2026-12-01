@@ -1,0 +1,11 @@
+{
+  "title": "First Finished Story",
+  "beats": [
+    {"beat": "Hook", "voiceover": "عندك دفتر مليان بدايات… وولا قصة خلصت؟", "on_screen_text": "دفتر مليان بدايات؟", "seconds": 4},
+    {"beat": "Problem", "voiceover": "كل مرة بتبلش بحماس، وبتوقف بالنص.", "on_screen_text": "وبتوقف بالنص…", "seconds": 5},
+    {"beat": "Promise", "voiceover": "يوم السبت، ورشة كتابة مجانية: بنمشي معك من الفكرة لآخر سطر.", "on_screen_text": "ورشة كتابة مجانية · السبت", "seconds": 8},
+    {"beat": "Payoff", "voiceover": "وبتطلع من الورشة وقصتك الأولى خلصانة بإيدك.", "on_screen_text": "قصتك الأولى… خلصانة", "seconds": 7},
+    {"beat": "Call to action", "voiceover": "الأماكن محدودة… سجّل من الرابط بالبايو.", "on_screen_text": "سجّل من البايو · [DATE]", "seconds": 6}
+  ],
+  "call_to_action": "Places are limited. Register from the link in bio."
+}

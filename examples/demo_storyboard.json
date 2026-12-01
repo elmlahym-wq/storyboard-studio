@@ -1,94 +1,209 @@
 {
-  "sample": true,
-  "model": "hand-written sample (not generated)",
   "brief": {
-    "idea": "Promote a free two-day workshop where young people learn to shoot and edit short videos using only their phones.",
+    "idea": "Invite young people to a free one-day short-story writing workshop on Saturday. They arrive with ideas they never finish and leave with their first complete short story.",
     "duration_seconds": 30,
     "platform": "instagram_reel",
     "language": "palestinian_arabic",
-    "audience": "Young people aged 16-25",
-    "tone": "Energetic and warm",
+    "audience": "Young people aged 17-25 who like writing but never finish what they start",
+    "tone": "Warm and a little playful",
     "allow_music": false
   },
   "concept": {
     "hooks": [
       {
-        "title": "The phone in your pocket",
-        "opening_line": "معك ستوديو كامل بجيبتك… وما بتعرف.",
-        "why_it_works": "Turns an everyday object into a surprise in the first second."
+        "title": "The notebook of beginnings",
+        "opening_line": "عندك دفتر مليان بدايات… وولا قصة خلصت؟",
+        "why_it_works": "Names a habit almost every young writer recognises, and the notebook full of crossed-out first lines reads instantly even with the sound off."
       },
       {
-        "title": "Before and after",
-        "opening_line": "هاد الفيديو صورته بتلفوني… قبل يومين ما كنت بعرف أعمل إشي.",
-        "why_it_works": "Shows the result first, then the promise of learning it."
+        "title": "One day, one story",
+        "opening_line": "بيوم واحد بتطلع بقصتك الأولى كاملة.",
+        "why_it_works": "Leads with a concrete, believable promise, which suits viewers who scroll fast and want the offer immediately."
       },
       {
-        "title": "Your story, not theirs",
-        "opening_line": "مين رح يحكي قصتك إذا إنت ما حكيتها؟",
-        "why_it_works": "A direct question that makes the viewer the main character."
+        "title": "The hardest line",
+        "opening_line": "أصعب إشي بالكتابة؟ أول سطر.",
+        "why_it_works": "A short question with a surprising answer that invites people to disagree in the comments."
       }
     ],
     "chosen_hook": 0,
-    "reason": "The phone reveal works muted, on a vertical screen, and leads straight into what the workshop teaches.",
-    "logline": "A teenager discovers the phone in their pocket is a full film studio, and learns to use it in two days.",
-    "key_message": "In two free days you can learn to tell your story with only your phone."
+    "reason": "It speaks to the exact audience in the brief (people who start but never finish) and turns their frustration into the reason to come, while the visual works muted in the first second.",
+    "logline": "A young writer whose notebook is full of unfinished beginnings writes her first complete story in a single Saturday workshop.",
+    "key_message": "In one free Saturday you leave with your first finished short story."
   },
   "script": {
-    "title": "Studio in your pocket",
+    "title": "First Finished Story",
     "beats": [
-      {"beat": "Hook", "voiceover": "معك ستوديو كامل بجيبتك… وما بتعرف.", "on_screen_text": "ستوديو بجيبتك؟", "seconds": 3.5},
-      {"beat": "Problem", "voiceover": "بتصور كتير، بس الفيديو بضل عادي.", "on_screen_text": "بتصور… وبضل عادي", "seconds": 3.5},
-      {"beat": "Promise", "voiceover": "بيومين بس، بنعلمك تصوّر وتقص وتحكي قصة.", "on_screen_text": "تصوير · مونتاج · قصة", "seconds": 7},
-      {"beat": "Proof", "voiceover": "كل اللي بدك إياه تلفونك.", "on_screen_text": "بس تلفونك", "seconds": 5},
-      {"beat": "Details", "voiceover": "الورشة مجانية والأماكن محدودة.", "on_screen_text": "مجانية · [DATE]", "seconds": 5.5},
-      {"beat": "Call to action", "voiceover": "سجّل من الرابط بالبايو.", "on_screen_text": "سجّل من البايو", "seconds": 5.5}
+      {
+        "beat": "Hook",
+        "voiceover": "عندك دفتر مليان بدايات… وولا قصة خلصت؟",
+        "on_screen_text": "دفتر مليان بدايات؟",
+        "seconds": 4.0
+      },
+      {
+        "beat": "Problem",
+        "voiceover": "كل مرة بتبلش بحماس، وبتوقف بالنص.",
+        "on_screen_text": "وبتوقف بالنص…",
+        "seconds": 5.0
+      },
+      {
+        "beat": "Promise",
+        "voiceover": "يوم السبت، ورشة كتابة مجانية: بنمشي معك من الفكرة لآخر سطر.",
+        "on_screen_text": "ورشة كتابة مجانية · السبت",
+        "seconds": 8.0
+      },
+      {
+        "beat": "Payoff",
+        "voiceover": "وبتطلع من الورشة وقصتك الأولى خلصانة بإيدك.",
+        "on_screen_text": "قصتك الأولى… خلصانة",
+        "seconds": 7.0
+      },
+      {
+        "beat": "Call to action",
+        "voiceover": "الأماكن محدودة… سجّل من الرابط بالبايو.",
+        "on_screen_text": "سجّل من البايو · [DATE]",
+        "seconds": 6.0
+      }
     ],
-    "call_to_action": "Register from the link in bio."
+    "call_to_action": "Places are limited. Register from the link in bio."
   },
   "shots": [
-    {"number": 1, "start_seconds": 0.0, "duration_seconds": 2.0, "shot_type": "extreme_close_up", "camera_move": "push_in",
-     "visual": "A phone slides out of a jeans pocket in slow motion, screen lighting up.",
-     "on_screen_text": "ستوديو بجيبتك؟", "voiceover": "معك ستوديو كامل بجيبتك…",
-     "sfx": ["fabric rustle", "soft whoosh"], "transition": "match cut on the glowing screen",
-     "ai_video_prompt": "Extreme close-up of a smartphone sliding out of a denim pocket in slow motion, its screen lighting up, warm afternoon light, shallow depth of field, slow push in, cinematic, vertical 9:16."},
-    {"number": 2, "start_seconds": 2.0, "duration_seconds": 1.5, "shot_type": "close_up", "camera_move": "static",
-     "visual": "The teenager looks at the phone, eyebrows raised, half smiling.",
-     "on_screen_text": "", "voiceover": "وما بتعرف.",
-     "sfx": ["small pop"], "transition": "hard cut",
-     "ai_video_prompt": "Close-up of a teenage boy looking at his phone with raised eyebrows and a half smile, simple room background, soft natural window light, static camera, warm tones, vertical 9:16."},
-    {"number": 3, "start_seconds": 3.5, "duration_seconds": 3.5, "shot_type": "screen_capture", "camera_move": "static",
-     "visual": "Fast scroll through a gallery of shaky, dark, badly framed phone videos.",
-     "on_screen_text": "بتصور… وبضل عادي", "voiceover": "بتصور كتير، بس الفيديو بضل عادي.",
-     "sfx": ["swipe ticks", "low buzz"], "transition": "whip pan",
-     "ai_video_prompt": "Phone screen showing a fast scroll through a gallery of dark, shaky, poorly framed amateur video thumbnails, slightly cluttered, cool tones, static framing, vertical 9:16."},
-    {"number": 4, "start_seconds": 7.0, "duration_seconds": 3.5, "shot_type": "medium", "camera_move": "tracking",
-     "visual": "A small group of young people in a bright training room filming each other with phones.",
-     "on_screen_text": "تصوير", "voiceover": "بيومين بس، بنعلمك تصوّر",
-     "sfx": ["room ambience", "camera shutter click"], "transition": "cut on movement",
-     "ai_video_prompt": "Medium tracking shot of young people in a bright training room filming each other with smartphones, laughing and pointing, daylight from large windows, handheld energy, warm natural colors, vertical 9:16."},
-    {"number": 5, "start_seconds": 10.5, "duration_seconds": 3.5, "shot_type": "over_the_shoulder", "camera_move": "push_in",
-     "visual": "Over the shoulder of a girl editing a video on her phone, cutting clips with her thumb.",
-     "on_screen_text": "مونتاج · قصة", "voiceover": "وتقص وتحكي قصة.",
-     "sfx": ["UI taps", "cut swoosh"], "transition": "screen zoom into the edited video",
-     "ai_video_prompt": "Over-the-shoulder shot of a young woman editing a video timeline on a smartphone with her thumb, focused expression, soft indoor light, slow push in toward the screen, shallow depth of field, vertical 9:16."},
-    {"number": 6, "start_seconds": 14.0, "duration_seconds": 5.0, "shot_type": "close_up", "camera_move": "orbit",
-     "visual": "A phone on a small tripod filming a street scene, camera slowly orbiting the phone.",
-     "on_screen_text": "بس تلفونك", "voiceover": "كل اللي بدك إياه تلفونك.",
-     "sfx": ["street ambience", "soft hit on 'تلفونك'"], "transition": "fade through white",
-     "ai_video_prompt": "Close-up of a smartphone mounted on a small tabletop tripod filming a busy street, camera slowly orbiting around the phone, golden hour light, bokeh background, cinematic, vertical 9:16."},
-    {"number": 7, "start_seconds": 19.0, "duration_seconds": 5.5, "shot_type": "motion_graphic", "camera_move": "static",
-     "visual": "Clean animated card: workshop name, 'free', two days, date placeholder.",
-     "on_screen_text": "مجانية · [DATE]", "voiceover": "الورشة مجانية والأماكن محدودة.",
-     "sfx": ["text pop-ins", "tick"], "transition": "slide up",
-     "ai_video_prompt": "Minimal animated graphic background, soft gradient of warm orange and cream, gentle floating shapes, clean and modern, empty space in the center for text, vertical 9:16."},
-    {"number": 8, "start_seconds": 24.5, "duration_seconds": 5.5, "shot_type": "medium", "camera_move": "pull_out",
-     "visual": "The teenager from shot 2 films the viewer with his phone, then lowers it and smiles.",
-     "on_screen_text": "سجّل من البايو", "voiceover": "سجّل من الرابط بالبايو.",
-     "sfx": ["shutter click", "soft whoosh out"], "transition": "end",
-     "ai_video_prompt": "Medium shot of a teenage boy pointing his smartphone at the camera as if filming the viewer, then lowering it and smiling, bright room, warm light, slow pull out, friendly mood, vertical 9:16."}
+    {
+      "number": 1,
+      "duration_seconds": 2.0,
+      "shot_type": "extreme_close_up",
+      "camera_move": "push_in",
+      "visual": "A worn notebook flips open to pages full of crossed-out first lines and abandoned paragraphs.",
+      "on_screen_text": "دفتر مليان بدايات؟",
+      "voiceover": "عندك دفتر مليان بدايات…",
+      "sfx": [
+        "page flip",
+        "soft whoosh"
+      ],
+      "transition": "hard cut",
+      "ai_video_prompt": "Extreme close-up of a worn paper notebook flipping open to pages covered in crossed-out handwriting and unfinished paragraphs, warm afternoon window light, shallow depth of field, slow push in, intimate and nostalgic mood, cinematic, vertical 9:16.",
+      "start_seconds": 0.0
+    },
+    {
+      "number": 2,
+      "duration_seconds": 2.0,
+      "shot_type": "close_up",
+      "camera_move": "static",
+      "visual": "A young woman at a small café table taps her pen on the notebook and frowns at a blank page.",
+      "on_screen_text": "وولا قصة خلصت؟",
+      "voiceover": "وولا قصة خلصت؟",
+      "sfx": [
+        "pen taps on paper"
+      ],
+      "transition": "hard cut",
+      "ai_video_prompt": "Close-up of a young woman at a small café table tapping a pen against an open notebook and frowning at a blank page, soft daylight, muted warm colors, static camera, quiet frustrated mood, natural look, vertical 9:16.",
+      "start_seconds": 2.0
+    },
+    {
+      "number": 3,
+      "duration_seconds": 5.0,
+      "shot_type": "medium",
+      "camera_move": "handheld",
+      "visual": "She stops mid-sentence, tears the page out of the notebook and crumples it in her fist.",
+      "on_screen_text": "وبتوقف بالنص…",
+      "voiceover": "كل مرة بتبلش بحماس، وبتوقف بالنص.",
+      "sfx": [
+        "paper tearing",
+        "paper crumple"
+      ],
+      "transition": "match cut on the crumpled paper",
+      "ai_video_prompt": "Medium handheld shot of a young woman at a café table tearing a half-written page out of her notebook and slowly crumpling it in her fist, soft daylight, muted warm colors, slightly restless camera, frustrated mood, vertical 9:16.",
+      "start_seconds": 4.0
+    },
+    {
+      "number": 4,
+      "duration_seconds": 4.0,
+      "shot_type": "wide",
+      "camera_move": "tracking",
+      "visual": "A bright room where a small circle of young people write in notebooks while a facilitator walks between them.",
+      "on_screen_text": "ورشة كتابة مجانية · السبت",
+      "voiceover": "يوم السبت، ورشة كتابة مجانية:",
+      "sfx": [
+        "room ambience",
+        "pages turning",
+        "chair creak"
+      ],
+      "transition": "cut on movement",
+      "ai_video_prompt": "Wide tracking shot of a bright workshop room where a small circle of young people write in notebooks while a facilitator walks slowly between their chairs, large windows, clean natural light, calm focused atmosphere, warm tones, vertical 9:16.",
+      "start_seconds": 9.0
+    },
+    {
+      "number": 5,
+      "duration_seconds": 4.0,
+      "shot_type": "over_the_shoulder",
+      "camera_move": "push_in",
+      "visual": "Over her shoulder, the facilitator points to a line in her notebook and she nods, starting to smile.",
+      "on_screen_text": "من الفكرة لآخر سطر",
+      "voiceover": "بنمشي معك من الفكرة لآخر سطر.",
+      "sfx": [
+        "pen scratch",
+        "soft hit on the final words"
+      ],
+      "transition": "hard cut",
+      "ai_video_prompt": "Over-the-shoulder shot of a young woman writing in a notebook while a friendly facilitator leans in and points at a line on the page, she nods and begins to smile, bright room, soft light, slow push in, encouraging mood, vertical 9:16.",
+      "start_seconds": 13.0
+    },
+    {
+      "number": 6,
+      "duration_seconds": 4.0,
+      "shot_type": "extreme_close_up",
+      "camera_move": "static",
+      "visual": "Her pen places the final full stop at the bottom of a completely handwritten page.",
+      "on_screen_text": "قصتك الأولى… خلصانة",
+      "voiceover": "وبتطلع من الورشة",
+      "sfx": [
+        "pen dot tap",
+        "quiet exhale"
+      ],
+      "transition": "pull out into the next shot",
+      "ai_video_prompt": "Extreme close-up of a pen placing the final dot at the bottom of a page completely filled with handwriting, warm side light, fine paper texture, static camera, satisfying and calm mood, shallow depth of field, vertical 9:16.",
+      "start_seconds": 17.0
+    },
+    {
+      "number": 7,
+      "duration_seconds": 3.0,
+      "shot_type": "medium",
+      "camera_move": "pull_out",
+      "visual": "She closes the notebook, holds it to her chest and grins at the camera.",
+      "on_screen_text": "بإيدك",
+      "voiceover": "وقصتك الأولى خلصانة بإيدك.",
+      "sfx": [
+        "notebook closing thud"
+      ],
+      "transition": "slide up",
+      "ai_video_prompt": "Medium shot of a young woman closing a notebook and hugging it to her chest, grinning proudly toward the camera, bright workshop room behind her, soft warm light, slow pull out, joyful mood, vertical 9:16.",
+      "start_seconds": 21.0
+    },
+    {
+      "number": 8,
+      "duration_seconds": 6.0,
+      "shot_type": "motion_graphic",
+      "camera_move": "static",
+      "visual": "Clean animated end card with the workshop details and an arrow pointing to the link in bio.",
+      "on_screen_text": "سجّل من البايو · [DATE]",
+      "voiceover": "الأماكن محدودة… سجّل من الرابط بالبايو.",
+      "sfx": [
+        "text pop-ins",
+        "soft tick"
+      ],
+      "transition": "end",
+      "ai_video_prompt": "Minimal animated background of warm cream paper texture with gentle drifting ink strokes and soft shadows, clean and calm, large empty space in the center, slow subtle motion, vertical 9:16.",
+      "start_seconds": 24.0
+    }
   ],
   "review_notes": [
-    "Sample file written by hand to show the output format. Generate a real storyboard with an API key to see Claude's own work."
+    "Added on-screen text to shot 2 ('وولا قصة خلصت؟') and shot 7 ('بإيدك').",
+    "Simplified shot 3 to one action: she stops mid-sentence, tears the page out and crumples it; the prompt now describes only that moment.",
+    "Rewrote the shot 5 sound effect in English: 'soft hit on the final words'.",
+    "Timing measured in code was already correct (30.0s, no voiceover too long for its shot), so durations are unchanged."
   ],
-  "total_seconds": 30.0
+  "total_seconds": 30.0,
+  "model": "claude-opus-5-5 (Claude Code session, replayed through the pipeline)",
+  "sample": true,
+  "note": "Example written by Claude (Opus 5.5) in a Claude Code session, following this app's prompts and schemas, then assembled by the app's pipeline code. It was not produced through the app's own API call, because no API key was available."
 }
